@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshay's Premium Portfolio</title>
+    <!-- React & Babel Core -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <!-- React Router v6 via CDN -->
+    <script src="https://unpkg.com/@remix-run/router@1.21.0/dist/router.umd.min.js"></script>
+    <script src="https://unpkg.com/react-router@6.28.0/dist/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.28.0/dist/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #f3f5f8; color: #2c3e50; }
+        
+        /* Navbar Styling */
+        nav { 
+            background: #ffffff; 
+            padding: 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a { 
+            color: #7f8c8d; 
+            text-decoration: none; 
+            margin: 0 25px; 
+            font-weight: 600; 
+            font-size: 1.1rem; 
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: color 0.3s; 
+        }
+        nav a:hover { color: #e74c3c; }
+        
+        /* Container styling */
+        .page-container { 
+            max-width: 850px; 
+            margin: 50px auto; 
+            background: white; 
+            padding: 60px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+        
+        h1 { 
+            color: #2c3e50; 
+            font-size: 3rem; 
+            margin-top: 0; 
+            border-bottom: 4px solid #e74c3c; 
+            display: inline-block; 
+            padding-bottom: 10px; 
+            margin-bottom: 30px;
+        }
+        
+        h2 { color: #34495e; font-size: 1.5rem; font-weight: 300; margin-bottom: 40px; }
+        h3 { color: #e74c3c; margin-top: 30px; }
+        p { font-size: 1.1rem; line-height: 1.8; color: #555; }
+        
+        /* Lists */
+        ul { list-style-type: none; padding: 0; margin-top: 20px; }
+        li { 
+            background: #fdfbfb; 
+            padding: 18px 25px; 
+            margin-bottom: 15px; 
+            border-radius: 10px; 
+            border-left: 5px solid #e74c3c; 
+            font-weight: bold; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            font-size: 1.1rem;
+        }
+        
+        /* Contact specific */
+        .contact-item { margin-bottom: 20px; font-size: 1.2rem; }
+        .contact-item strong { color: #e74c3c; display: inline-block; width: 100px; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { HashRouter, Routes, Route, Link } = window.ReactRouterDOM;
+
+        function Home() {
+            return (
+                <div className="page-container" style={{textAlign: "center"}}>
+                    <h1>Akshay B</h1>
+                    <h2>Aspiring Software Developer</h2>
+                    <p style={{fontSize: "1.3rem", maxWidth: "600px", margin: "0 auto"}}>
+                        Welcome to my premium Single Page Application built entirely using React Router without any complex setups!
+                    </p>
+                </div>
+            );
+        }
+
+        function About() {
+            return (
+                <div className="page-container">
+                    <h1>About Me</h1>
+                    <p>I am studying B.E. Computer Science at Srinivas Institute of Technology (2022–2026).</p>
+                    
+                    <h3>Top Skills:</h3>
+                    <ul>
+                        <li>Python, C, Java</li>
+                        <li>React.js, Node.js, Flask</li>
+                    </ul>
+                    
+                    <h3>Projects:</h3>
+                    <ul>
+                        <li>Video-to-Notes Generation System</li>
+                        <li>Blockchain-Based Contribution Platform</li>
+                    </ul>
+                </div>
+            );
+        }
+
+        function Contact() {
+            return (
+                <div className="page-container">
+                    <h1>Contact</h1>
+                    <p>I'm always open to discussing new opportunities or collaborations.</p>
+                    
+                    <div style={{marginTop: "40px"}}>
+                        <div className="contact-item"><strong>Email:</strong> akshaybirwaz456@gmail.com</div>
+                        <div className="contact-item"><strong>Phone:</strong> +91 9535248027</div>
+                        <div className="contact-item"><strong>LinkedIn:</strong> linkedin.com/in/akshay-b-58858727b</div>
+                        <div className="contact-item"><strong>GitHub:</strong> github.com/Akshaybirwa</div>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            return (
+                <HashRouter>
+                    <nav>
+                        <Link to="/">Home</Link>
+                        <Link to="/about">About</Link>
+                        <Link to="/contact">Contact</Link>
+                    </nav>
+                    
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/contact" element={<Contact />} />
+                    </Routes>
+                </HashRouter>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

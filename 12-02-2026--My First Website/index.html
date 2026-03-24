@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Website</title>
+    <style>
+        /* Responsive, clean, and static (no animation) design */
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #fdfdfd;
+        }
+
+        /* Header block to center text and image properly */
+        .header { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            padding-top: 20px;
+        }
+
+        /* Responsive, well-placed, static circular profile picture */
+        .profile-img { 
+            width: 180px; 
+            height: 180px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            display: block; 
+            margin: 0 auto 20px; 
+            border: 4px solid #eaeaea;
+        }
+
+        h1 { margin-bottom: 5px; color: #2c3e50; font-size: 2.5rem; }
+        h2 { color: #7f8c8d; font-weight: normal; margin-top: 0; font-size: 1.2rem; }
+        
+        /* Content sections inside nice cards */
+        .content-card { 
+            background: #ffffff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            margin-bottom: 20px; 
+            border: 1px solid #eee;
+        }
+
+        .content-card h3 { color: #2980b9; margin-top: 0; border-bottom: 2px solid #2980b9; padding-bottom: 5px; display: inline-block; }
+        
+        ul { padding-left: 20px; }
+        ul li { margin-bottom: 10px; }
+        
+        a { color: #2980b9; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+
+        /* Mobile responsiveness via simple media query */
+        @media (max-width: 600px) {
+            .profile-img { width: 140px; height: 140px; }
+            h1 { font-size: 2rem; }
+            .content-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <div class="header">
+        <!-- Profile Image safely placed and strictly sized -->
+        <img class="profile-img" src="aaa.jpeg" alt="Akshay Profile Picture">
+        <h1>Akshay B</h1>
+        <h2>Software Developer - Portfolio</h2>
+    </div>
+
+    <!-- Main Content wrapper -->
+    <div class="content-card">
+        <h3>About Me</h3>
+        <p>Hello! I am an aspiring software developer with skills in programming, AI tools, and web development. I'm currently studying B.E. in Computer Science at Srinivas Institute of Technology.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>Top Skills</h3>
+        <ul>
+            <li>Python & C</li>
+            <li>React.js & Node.js</li>
+            <li>TensorFlow & AI tools</li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>Find me online:</h3>
+        <p>
+            <a href="https://linkedin.com/in/akshay-b-58858727b" target="_blank">LinkedIn Profile</a><br><br>
+            <a href="https://github.com/Akshaybirwa" target="_blank">GitHub Projects</a><br><br>
+            <a href="http://www.akshaybirwa.me" target="_blank">Personal Portfolio</a>
+        </p>
+    </div>
+
+</body>
+</html>

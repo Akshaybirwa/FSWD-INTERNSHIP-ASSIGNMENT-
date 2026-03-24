@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic List App</title>
+    <!-- React via CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fdfbfb; padding: 40px; }
+        .list-app { max-width: 400px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .input-group { display: flex; margin-bottom: 20px; }
+        .input-group input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; }
+        .input-group button { padding: 10px 15px; border: none; background: #27ae60; color: white; cursor: pointer; border-radius: 0 4px 4px 0; }
+        .input-group button:hover { background: #2ecc71; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { display: flex; justify-content: space-between; padding: 10px; background: #f4f4f4; margin-bottom: 8px; border-radius: 4px; }
+        .delete-btn { background: #e74c3c; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+        .delete-btn:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        function App() {
+            const [tasks, setTasks] = React.useState(["Learn React", "Build an app"]);
+            const [inputValue, setInputValue] = React.useState("");
+
+            const addTask = () => {
+                if(inputValue.trim() === "") return;
+                // Add new task to array
+                setTasks([...tasks, inputValue.trim()]);
+                setInputValue(""); // clear input
+            };
+
+            const deleteTask = (indexToRemove) => {
+                // Filter out the task clicked
+                setTasks(tasks.filter((_, index) => index !== indexToRemove));
+            };
+
+            return (
+                <div className="list-app">
+                    <h2>Task Manager</h2>
+                    <div className="input-group">
+                        <input 
+                            type="text" 
+                            value={inputValue}
+                            onChange={(e) => setInputValue(e.target.value)}
+                            placeholder="Add a new task..."
+                        />
+                        <button onClick={addTask}>Add</button>
+                    </div>
+
+                    <ul>
+                        {tasks.map((task, index) => (
+                            <li key={index}>
+                                {task}
+                                <button className="delete-btn" onClick={() => deleteTask(index)}>Delete</button>
+                            </li>
+                        ))}
+                    </ul>
+                    {tasks.length === 0 && <p style={{textAlign: "center", color: "#888"}}>No tasks left! 🎉</p>}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
